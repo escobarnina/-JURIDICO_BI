@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: juridico-bi
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 2 dashboards:app.server
+    envVars:
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: 1433
+      - key: DB_NAME
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: GRAPHQL_URL
+        sync: false
+      - key: DEBUG
+        value: false
+      - key: PORT
+        fromService:
+          type: web
+          name: juridico-bi
+          property: port
+
